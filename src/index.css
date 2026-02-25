@@ -1,0 +1,50 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500;700&family=JetBrains+Mono:wght@400;700&display=swap');
+
+body {
+  background-color: #050505;
+  color: #e4e4e7;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+/* FONTES */
+.font-display { font-family: 'Space Grotesk', sans-serif; }
+.font-code { font-family: 'JetBrains Mono', monospace; }
+
+/* TEXTURAS */
+.texture-carbon {
+  background-color: #080808;
+  background-image: 
+    linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111),
+    linear-gradient(45deg, #111 25%, transparent 25%, transparent 75%, #111 75%, #111);
+  background-size: 4px 4px;
+  background-position: 0 0, 2px 2px;
+}
+
+/* Scrollbar invisível */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Animação do Welcome Text */
+@keyframes fade-in-up {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 0.6; transform: translateY(0); }
+}
+
+.welcome-anim {
+  animation: fade-in-up 1s ease-out forwards;
+}
+
+/* Efeito Glitch e Shake para niveis criticos */
+.glitch-active { 
+  filter: contrast(1.2) hue-rotate(5deg);
+  animation: shake 0.2s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(1px, 1px); }
+  50% { transform: translate(-1px, -1px); }
+  75% { transform: translate(-1px, 1px); }
+  100% { transform: translate(1px, -1px); }
+}
